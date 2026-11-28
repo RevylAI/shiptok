@@ -76,3 +76,4 @@ pr_review:
     enabled: true
     workflow_ids:
       - a3b9d997-803e-4393-82b6-75613209013f
+      - 1447cc11-dc55-43c0-9e43-b0f68de60652
