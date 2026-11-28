@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: dc7c81f2-05da-4281-bdfa-627f1a23a405
-    remote_version: 4
-    local_version: 4
-    last_synced_at: "2026-11-20T20:27:58Z"
-    checksum: 49b52245a9c53e9329c8d8f290813a010cd12a4faccdc01d0b83797c75843b5e
+    remote_version: 5
+    local_version: 5
+    last_synced_at: "2026-11-28T15:53:22Z"
+    checksum: 0d71624f3509a94a8a1d1083dec0db852ec0dd9dfe26bdb36b70dd53e5f167c6
 test:
     metadata:
         name: shiptok-likes-reactions-and-vibes-post-and-undo
