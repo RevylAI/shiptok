@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: b21869b2-3ae8-466a-9c26-23d4ba9a4724
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-24T15:45:08Z"
-    checksum: 80b3872768c412c69655ff15f0b82e91fb2b059a253dfbc5cd680bf184325f95
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-11-28T18:00:33Z"
+    checksum: a5b09c393a3cd437267e66336ce151ab27bbd204a99222d751f02e8ef4415de3
 test:
     metadata:
         name: shiptok-report-hide-and-unhide-person
@@ -20,6 +20,9 @@ test:
         - SHIPTOK_LAUNCH_SIGN_IN_REVYL_API_KEY
         - SHIPTOK_LAUNCH_SIGN_IN_FEED_REPOSITORY_FULL_NAME
     blocks:
+        - type: manual
+          step_type: wait
+          step_description: "5"
         - type: validation
           step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
         - type: instructions

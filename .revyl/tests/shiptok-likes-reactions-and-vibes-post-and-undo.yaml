@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: dc7c81f2-05da-4281-bdfa-627f1a23a405
-    remote_version: 5
-    local_version: 5
-    last_synced_at: "2026-11-28T15:53:22Z"
-    checksum: 0d71624f3509a94a8a1d1083dec0db852ec0dd9dfe26bdb36b70dd53e5f167c6
+    remote_version: 6
+    local_version: 6
+    last_synced_at: "2026-11-28T18:00:23Z"
+    checksum: 7739656c65341c91ae0b4d6703977baf245e59ca40f25788cd1f3551941dec96
 test:
     metadata:
         name: shiptok-likes-reactions-and-vibes-post-and-undo
@@ -20,6 +20,9 @@ test:
         - SHIPTOK_LAUNCH_SIGN_IN_REVYL_API_KEY
         - SHIPTOK_LAUNCH_SIGN_IN_FEED_REPOSITORY_FULL_NAME
     blocks:
+        - type: manual
+          step_type: wait
+          step_description: "5"
         - type: validation
           step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
         - type: extraction

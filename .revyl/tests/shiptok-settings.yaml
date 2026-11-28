@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: ff99732d-f49e-4e4d-9459-54f0c1ac5e25
-    remote_version: 7
-    local_version: 7
-    last_synced_at: "2026-11-28T17:12:16Z"
-    checksum: 39f8cd8b8a6bf77cd99aafbc46492cc5bd2bc6a9998752fcbb01581c41c808d8
+    remote_version: 8
+    local_version: 8
+    last_synced_at: "2026-11-28T18:00:35Z"
+    checksum: b58f730dc4692b501cd8279ddad10a04523a6f30828ccfc7d2eedd3a47b51f11
 test:
     metadata:
         name: shiptok-settings
@@ -20,6 +20,9 @@ test:
         - SHIPTOK_LAUNCH_SIGN_IN_REVYL_API_KEY
         - SHIPTOK_LAUNCH_SIGN_IN_FEED_REPOSITORY_FULL_NAME
     blocks:
+        - type: manual
+          step_type: wait
+          step_description: "5"
         - type: validation
           step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
         - type: instructions

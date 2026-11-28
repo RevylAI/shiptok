@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 3128c456-a818-470d-8383-6339de170df3
-    remote_version: 3
-    local_version: 3
-    last_synced_at: "2026-11-20T18:57:59Z"
-    checksum: 0190cd8600a16c73d4d096ca524e1f5778fdaccb06bbaae95d676cda137a1082
+    remote_version: 5
+    local_version: 5
+    last_synced_at: "2026-11-28T18:01:14Z"
+    checksum: d5d34842588f912ef004c89c700ce1b3cdcd8b9c1c34bba7c7ad46abad160ed3
 test:
     metadata:
         name: shiptok-video-speed-and-scrubbing
@@ -20,6 +20,9 @@ test:
         - SHIPTOK_LAUNCH_SIGN_IN_REVYL_API_KEY
         - SHIPTOK_LAUNCH_SIGN_IN_FEED_REPOSITORY_FULL_NAME
     blocks:
+        - type: manual
+          step_type: wait
+          step_description: "5"
         - type: validation
           step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
         - type: validation

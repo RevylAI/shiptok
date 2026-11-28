@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: e9cacdee-fc76-450e-8873-30d8be3aa842
-    remote_version: 2
-    local_version: 2
-    last_synced_at: "2026-11-24T14:25:23Z"
-    checksum: ee3c71e271381498f9c6b341856395b7958b2a603c046d17299f6a6625e91ace
+    remote_version: 3
+    local_version: 3
+    last_synced_at: "2026-11-28T18:00:30Z"
+    checksum: eaaf865cd3d981898a16ee53288370b7c7fb8f98773dc9c1c704fbda62145719
 test:
     metadata:
         name: shiptok-app-review-sign-in-opens-feed
@@ -38,7 +38,9 @@ test:
           condition: ShipTok shows its 'Repository' list of repositories to choose from
           then:
             - type: instructions
-              step_description: Tap the row that reads 'RevylAI/kyle-expo'
+              step_description: Tap the 'Search repositories' field and type 'kyle-expo'
+            - type: instructions
+              step_description: Tap the row that reads exactly 'RevylAI/kyle-expo', not the 'RevylAI/kyle-expo-2' row next to it
             - type: manual
               step_type: wait
               step_description: "5"
