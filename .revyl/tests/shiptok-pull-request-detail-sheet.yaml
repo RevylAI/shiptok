@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: eb8262d3-4bf0-4bfa-916f-23afebb61d0f
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-28T18:00:25Z"
-    checksum: 5455c156b25f6fe5a5595f2967e2cdf5a72cd7863e66322b73d920568b20c355
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-11-28T19:23:27Z"
+    checksum: dc7a6f3f8bc2068862e8a37dabaa634e60ec4210bd07b37db3daec541ca95036
 test:
     metadata:
         name: shiptok-pull-request-detail-sheet
@@ -26,7 +26,7 @@ test:
         - type: validation
           step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
         - type: extraction
-          step_description: The title of the pull request on the card
+          step_description: The pull request's title at the card's lower left, exactly as shown in the line between the author's GitHub username and the line that starts with '#' and the pull request's number, never text drawn inside the video or screenshot
           variable_name: detailed-pull-request-title
         - type: instructions
           step_description: Tap the pull request's title at the card's lower left

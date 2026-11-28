@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: a7ececbd-6128-4448-ba86-a7064164a59a
-    remote_version: 5
-    local_version: 5
-    last_synced_at: "2026-11-28T18:01:19Z"
-    checksum: 4d2bf024467c413f5483cfc43d6cd19c8206471204b101da25f5a1e35f98fcec
+    remote_version: 6
+    local_version: 6
+    last_synced_at: "2026-11-28T19:23:56Z"
+    checksum: 20a0a8f55534c0799deec8766faa6e6b98e7ad991c01a66e392524a83bce452b
 test:
     metadata:
         name: shiptok-video-tap-to-pause
@@ -36,7 +36,7 @@ test:
         - type: validation
           step_description: The play symbol is gone and the video plays again, its progress line moving on. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: extraction
-          step_description: The title of the pull request on the card
+          step_description: The pull request's title at the card's lower left, exactly as shown in the line between the author's GitHub username and the line that starts with '#' and the pull request's number, never text drawn inside the video or screenshot
           variable_name: zoomed-pull-request-title
         - type: extraction
           step_description: The number under the heart (like) button on the right rail

@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 3128c456-a818-470d-8383-6339de170df3
-    remote_version: 5
-    local_version: 5
-    last_synced_at: "2026-11-28T18:01:14Z"
-    checksum: d5d34842588f912ef004c89c700ce1b3cdcd8b9c1c34bba7c7ad46abad160ed3
+    remote_version: 6
+    local_version: 6
+    last_synced_at: "2026-11-28T19:23:29Z"
+    checksum: 0fd40dcf0205f2c26ecd4de34f8b7586f5b083c91a4e6f807d2e1eab28258b23
 test:
     metadata:
         name: shiptok-video-speed-and-scrubbing
@@ -40,7 +40,7 @@ test:
         - type: validation
           step_description: The playback speed button reads 1x
         - type: extraction
-          step_description: The title of the pull request on the card
+          step_description: The pull request's title at the card's lower left, exactly as shown in the line between the author's GitHub username and the line that starts with '#' and the pull request's number, never text drawn inside the video or screenshot
           variable_name: scrubbed-pull-request-title
         - type: instructions
           step_description: Press on the thin progress line at the bottom of the card a short way in from its left end, not at the screen's edge, and drag sideways to the right along the line to about its middle, then lift
