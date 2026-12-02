@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: b21869b2-3ae8-466a-9c26-23d4ba9a4724
-    remote_version: 8
-    local_version: 8
-    last_synced_at: "2026-11-28T19:23:37Z"
-    checksum: a5b09c393a3cd437267e66336ce151ab27bbd204a99222d751f02e8ef4415de3
+    remote_version: 9
+    local_version: 9
+    last_synced_at: "2026-12-02T07:31:00Z"
+    checksum: 7992d41cd8ecca777cb4ffe1a9029261a94fb312e95c05a9e8b6de735ca4e854
 test:
     metadata:
         name: shiptok-report-hide-and-unhide-person
@@ -24,7 +24,20 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap Settings, the gear icon at the top right of the feed
+        - type: validation
+          step_description: Settings shows a 'Feed tabs' section with Open, Merged, Weekly and Features toggles
+        - type: extraction
+          step_description: Whether the Open toggle in the 'Feed tabs' section is on or off, as 'on' or 'off'
+          variable_name: open-tab-at-start
+        - type: instructions
+          step_description: In the 'Feed tabs' section, if the Open toggle is off, tap it once so it's on. If it's already on, don't tap anything.
+        - type: validation
+          step_description: In the 'Feed tabs' section, Open is on
+        - type: instructions
+          step_description: Tap 'Feed', the back button with a chevron at the top left of Settings
         - type: instructions
           step_description: Tap 'Open' in the tabs at the top of the feed
         - type: instructions
@@ -76,3 +89,9 @@ test:
           step_description: If 'Open' isn't the selected tab at the top of the feed, tap 'Open'. Then, if the card by {{author-username}} isn't showing, swipe up or down on the middle of the card until it shows. Swipe only up or down, never right or left.
         - type: validation
           step_description: The Open tab shows the card by {{author-username}} again
+        - type: instructions
+          step_description: Tap Settings, the gear icon at the top right of the feed
+        - type: instructions
+          step_description: In the 'Feed tabs' section, the Open toggle was '{{open-tab-at-start}}' when this test started. If that was 'off', tap the Open toggle once so it's off again; if it was 'on', don't tap it.
+        - type: validation
+          step_description: In the 'Feed tabs' section, Open is {{open-tab-at-start}}, as it was when this test started

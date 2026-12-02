@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: eb8262d3-4bf0-4bfa-916f-23afebb61d0f
-    remote_version: 7
-    local_version: 7
-    last_synced_at: "2026-11-28T19:23:27Z"
-    checksum: dc7a6f3f8bc2068862e8a37dabaa634e60ec4210bd07b37db3daec541ca95036
+    remote_version: 8
+    local_version: 8
+    last_synced_at: "2026-12-02T07:31:25Z"
+    checksum: 2e721dc1f40c023aeb3dcbf919a93e3931df149a98b8640fe598ecfa2d0080b9
 test:
     metadata:
         name: shiptok-pull-request-detail-sheet
@@ -24,7 +24,15 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
+        - type: validation
+          step_description: '''Weekly'' is the selected tab and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
+        - type: instructions
+          step_description: Tap the week's title at the card's lower left
+        - type: validation
+          step_description: The tabs are replaced by a 'Week of' back button with the week's dates at the top left, and the card shows a pull request from that week, with its author, its title and '#<number> · merged <when>' at its lower left and a rail of buttons down the right side
         - type: extraction
           step_description: The pull request's title at the card's lower left, exactly as shown in the line between the author's GitHub username and the line that starts with '#' and the pull request's number, never text drawn inside the video or screenshot
           variable_name: detailed-pull-request-title

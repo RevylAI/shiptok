@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 3128c456-a818-470d-8383-6339de170df3
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-28T19:23:29Z"
-    checksum: 0fd40dcf0205f2c26ecd4de34f8b7586f5b083c91a4e6f807d2e1eab28258b23
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-12-02T07:30:52Z"
+    checksum: 0dcedc7a4c7506336d2493fe9aec4285fb03eaf98a2dc0293a28941e583096cc
 test:
     metadata:
         name: shiptok-video-speed-and-scrubbing
@@ -24,7 +24,11 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
+        - type: validation
+          step_description: '''Weekly'' is the selected tab and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
         - type: validation
           step_description: The card plays a video, a thin progress line runs along the bottom of the card under the caption, and the right rail shows a playback speed button reading 1x. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: instructions
@@ -40,9 +44,9 @@ test:
         - type: validation
           step_description: The playback speed button reads 1x
         - type: extraction
-          step_description: The pull request's title at the card's lower left, exactly as shown in the line between the author's GitHub username and the line that starts with '#' and the pull request's number, never text drawn inside the video or screenshot
-          variable_name: scrubbed-pull-request-title
+          step_description: The week's title at the card's lower left, exactly as shown in the line or two between the 'ShipTok weekly' chip with the week's dates and the one-line hook, never text drawn inside the video
+          variable_name: scrubbed-week-title
         - type: instructions
           step_description: Press on the thin progress line at the bottom of the card a short way in from its left end, not at the screen's edge, and drag sideways to the right along the line to about its middle, then lift
         - type: validation
-          step_description: The card still shows '{{scrubbed-pull-request-title}}' and the video's progress line is filled to roughly where the drag ended, or a little past it since the video keeps playing. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
+          step_description: The card still shows '{{scrubbed-week-title}}' and the video's progress line is filled to roughly where the drag ended, or a little past it since the video keeps playing. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.

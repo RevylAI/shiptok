@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: dc7c81f2-05da-4281-bdfa-627f1a23a405
-    remote_version: 7
-    local_version: 7
-    last_synced_at: "2026-11-28T19:23:25Z"
-    checksum: 7739656c65341c91ae0b4d6703977baf245e59ca40f25788cd1f3551941dec96
+    remote_version: 8
+    local_version: 8
+    last_synced_at: "2026-12-02T07:31:23Z"
+    checksum: 60ac7fb146a41ed59327cd32aeaa1e4f471aa7e059aad7bc889a4e972afa8b28
 test:
     metadata:
         name: shiptok-likes-reactions-and-vibes-post-and-undo
@@ -24,7 +24,15 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
+        - type: validation
+          step_description: '''Weekly'' is the selected tab and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
+        - type: instructions
+          step_description: Tap the week's title at the card's lower left
+        - type: validation
+          step_description: The tabs are replaced by a 'Week of' back button with the week's dates at the top left, and the card shows a pull request from that week, with its author, its title and '#<number> · merged <when>' at its lower left and a rail of buttons down the right side
         - type: extraction
           step_description: 'The pull request number on the card, shown after the title at its lower left, such as #126'
           variable_name: vibed-pull-request-number
@@ -37,7 +45,7 @@ test:
         - type: validation
           step_description: The heart at the top of the right rail is an outline again, not filled red
         - type: instructions
-          step_description: Double-tap the middle of the card's video, away from the caption and the right rail
+          step_description: Double-tap the middle of the card, away from the caption and the right rail
         - type: validation
           step_description: The heart at the top of the right rail is filled red again
         - type: instructions

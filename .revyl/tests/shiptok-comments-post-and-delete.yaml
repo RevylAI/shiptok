@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: a1d2dace-2f9e-4546-bfd4-447351b3bca0
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-28T19:23:43Z"
-    checksum: d80efa5f4c30997b4070ccaaa4048aa849a218c8aa0571573c21660645dc4adf
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-12-02T07:31:17Z"
+    checksum: 075f6eee56011da05c33497d672f14a5cb5d11939f60f0a50ef3e410fe9adf0f
 test:
     metadata:
         name: shiptok-comments-post-and-delete
@@ -24,7 +24,15 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
+        - type: validation
+          step_description: '''Weekly'' is the selected tab and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
+        - type: instructions
+          step_description: Tap the week's title at the card's lower left
+        - type: validation
+          step_description: The tabs are replaced by a 'Week of' back button with the week's dates at the top left, and the card shows a pull request from that week, with its author, its title and '#<number> · merged <when>' at its lower left and a rail of buttons down the right side
         - type: instructions
           step_description: Tap the comments button, the speech bubble on the right rail
         - type: validation

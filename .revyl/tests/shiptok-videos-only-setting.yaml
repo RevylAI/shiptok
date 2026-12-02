@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 3da3ed86-7bd5-405b-9016-ec9f77dd91d9
-    remote_version: 4
-    local_version: 4
-    last_synced_at: "2026-11-28T19:23:40Z"
-    checksum: 008fe06c508c08f79afe1b5b45fcb45820c96d4a0852dfb9f0d3813f3dc6ec69
+    remote_version: 5
+    local_version: 5
+    last_synced_at: "2026-12-02T07:31:15Z"
+    checksum: bd896b2cc43fb02d4a698f1e273ddbc0033c6fb45a9d2b0da991a1cf06a99fcd
 test:
     metadata:
         name: shiptok-videos-only-setting
@@ -24,7 +24,7 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
         - type: instructions
           step_description: Tap Settings, the gear icon at the top right of the feed
         - type: validation
@@ -32,12 +32,19 @@ test:
         - type: extraction
           step_description: Whether the 'Videos only' toggle is on or off, as 'on' or 'off'
           variable_name: videos-only-at-start
+        - type: extraction
+          step_description: Whether the Merged toggle in the 'Feed tabs' section is on or off, as 'on' or 'off'
+          variable_name: merged-tab-at-start
         - type: instructions
           step_description: If the 'Videos only' toggle is off, tap it once so it's on. If it's already on, don't tap anything.
+        - type: instructions
+          step_description: In the 'Feed tabs' section, if the Merged toggle is off, tap it once so it's on. If it's already on, don't tap anything.
         - type: validation
-          step_description: The 'Videos only' toggle is on
+          step_description: The 'Videos only' toggle is on, and in the 'Feed tabs' section Merged is on
         - type: instructions
           step_description: Tap 'Feed', the back button with a chevron at the top left of Settings
+        - type: instructions
+          step_description: Tap 'Merged' in the tabs at the top of the feed
         - type: validation
           step_description: '''Merged'' is the selected tab, and the card shows a pull request whose line under its title reads ''#<number> · merged <when>'', not #127 ''ShipTok fixture: merged PR with only a screenshot'''
         - type: instructions
@@ -72,3 +79,7 @@ test:
           step_description: The 'Videos only' toggle was '{{videos-only-at-start}}' when this test started. If that was 'off', tap the toggle once so it's off again; if it was 'on', don't tap anything.
         - type: validation
           step_description: The 'Videos only' toggle is {{videos-only-at-start}}, as it was when this test started
+        - type: instructions
+          step_description: In the 'Feed tabs' section, the Merged toggle was '{{merged-tab-at-start}}' when this test started. If that was 'off', tap the Merged toggle once so it's off again; if it was 'on', don't tap it.
+        - type: validation
+          step_description: In the 'Feed tabs' section, Merged is {{merged-tab-at-start}}, as it was when this test started

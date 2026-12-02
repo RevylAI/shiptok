@@ -69,7 +69,7 @@ pr_review:
       organization. Never tap Sign out, since it revokes the key every session
       and test signs in with, and never tap Delete my Revyl account.
     always_verify:
-      - ShipTok shows RevylAI/kyle-expo's feed on a pull request card, signed in as kyle+bench
+      - ShipTok shows RevylAI/kyle-expo's feed, signed in as kyle+bench
       - Settings shows kyle+bench in Revyl Benchmarks and RevylAI/kyle-expo as the Repository
       - Every like, reaction, comment, reply, vibe and setting the proof changed is undone before it finishes
   workflows:

@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 94c7684d-3351-46d4-8e58-93d6a428b322
-    remote_version: 5
-    local_version: 5
-    last_synced_at: "2026-11-28T19:23:31Z"
-    checksum: ca3acd9399fb2e364c79f9c91c186412a3e1e56c6fe4926e332ac14fe9bdea25
+    remote_version: 6
+    local_version: 6
+    last_synced_at: "2026-12-02T07:31:13Z"
+    checksum: c7d867ec85b0772da15194de226f83a822cb70c6c8e897c49ba3180c91572a90
 test:
     metadata:
         name: shiptok-feed-modes
@@ -24,7 +24,25 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap Settings, the gear icon at the top right of the feed
+        - type: validation
+          step_description: Settings shows a 'Feed tabs' section with Open, Merged, Weekly and Features toggles
+        - type: extraction
+          step_description: Whether the Open toggle in the 'Feed tabs' section is on or off, as 'on' or 'off'
+          variable_name: open-tab-at-start
+        - type: extraction
+          step_description: Whether the Merged toggle in the 'Feed tabs' section is on or off, as 'on' or 'off'
+          variable_name: merged-tab-at-start
+        - type: instructions
+          step_description: In the 'Feed tabs' section, if the Open toggle is off, tap it once so it's on, and if the Merged toggle is off, tap it once so it's on. Don't tap a toggle that's already on.
+        - type: validation
+          step_description: In the 'Feed tabs' section, Open and Merged are on
+        - type: instructions
+          step_description: Tap 'Feed', the back button with a chevron at the top left of Settings
+        - type: instructions
+          step_description: Tap 'Merged' in the tabs at the top of the feed
         - type: validation
           step_description: '''Merged'' is the selected tab in the Open / Merged / Weekly / Features tabs at the top of the feed, and the line under the pull request''s title reads ''#<number> · merged <when>'''
         - type: instructions
@@ -53,3 +71,15 @@ test:
           step_description: Tap 'Merged' in the tabs at the top
         - type: validation
           step_description: '''Merged'' is the selected tab and the card shows a pull request whose line under its title reads ''#<number> · merged <when>'''
+        - type: instructions
+          step_description: Tap Settings, the gear icon at the top right of the feed
+        - type: instructions
+          step_description: In the 'Feed tabs' section, the Open toggle was '{{open-tab-at-start}}' when this test started. If that was 'off', tap the Open toggle once so it's off again; if it was 'on', don't tap it.
+        - type: instructions
+          step_description: In the 'Feed tabs' section, the Merged toggle was '{{merged-tab-at-start}}' when this test started. If that was 'off', tap the Merged toggle once so it's off again; if it was 'on', don't tap it.
+        - type: validation
+          step_description: In the 'Feed tabs' section, Open is {{open-tab-at-start}} and Merged is {{merged-tab-at-start}}, as they were when this test started
+        - type: instructions
+          step_description: Tap 'Feed', the back button with a chevron at the top left of Settings
+        - type: validation
+          step_description: The feed shows a card again

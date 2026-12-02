@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: b5869368-596c-490e-be18-a1b410a216d6
-    remote_version: 4
-    local_version: 4
-    last_synced_at: "2026-11-28T19:23:45Z"
-    checksum: 4564a63aac000c042c842a73c7f6fbe2ff1751630e1185ea0b8086cb5577da0e
+    remote_version: 5
+    local_version: 5
+    last_synced_at: "2026-12-02T07:30:56Z"
+    checksum: 5ca5313fbd275ef06f46fe79764b5aa0955143442760202a95e32df86a6904a1
 test:
     metadata:
         name: shiptok-features-mode
@@ -24,9 +24,9 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
         - type: instructions
-          step_description: Tap 'Features' in the Open / Merged / Weekly / Features tabs at the top of the feed
+          step_description: Tap 'Features' in the tabs at the top of the feed
         - type: validation
           step_description: '''Features'' is the selected tab and the card shows the feature ''Filter the shop by bug family, price band and rarity all at once'': a ''ShipTok feature'' chip with ''shipped <when>'', that title and a short hook at its lower left'
         - type: validation

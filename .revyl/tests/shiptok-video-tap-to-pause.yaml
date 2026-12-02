@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: a7ececbd-6128-4448-ba86-a7064164a59a
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-28T19:23:56Z"
-    checksum: 20a0a8f55534c0799deec8766faa6e6b98e7ad991c01a66e392524a83bce452b
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-12-02T07:30:54Z"
+    checksum: ba92d1d2c2f0a0821f599eea442ff177d85dc4c420d750616a84f1f6d320181c
 test:
     metadata:
         name: shiptok-video-tap-to-pause
@@ -24,7 +24,11 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
+        - type: validation
+          step_description: '''Weekly'' is the selected tab and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
         - type: validation
           step_description: The card plays a video, with no play symbol over it. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: instructions
@@ -36,23 +40,23 @@ test:
         - type: validation
           step_description: The play symbol is gone and the video plays again, its progress line moving on. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: extraction
-          step_description: The pull request's title at the card's lower left, exactly as shown in the line between the author's GitHub username and the line that starts with '#' and the pull request's number, never text drawn inside the video or screenshot
-          variable_name: zoomed-pull-request-title
+          step_description: The week's title at the card's lower left, exactly as shown in the line or two between the 'ShipTok weekly' chip with the week's dates and the one-line hook, never text drawn inside the video
+          variable_name: zoomed-week-title
         - type: extraction
           step_description: The number under the heart (like) button on the right rail
           variable_name: like-count-before-zoom
         - type: instructions
           step_description: Pinch outward with two fingers in the middle of the video to zoom in on it
         - type: validation
-          step_description: The video is zoomed in, a magnified part of it filling the card, and the caption with the pull request's author and title is gone from the bottom left. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
+          step_description: The video is zoomed in, a magnified part of it filling the card, and the caption with the week's chip and title is gone from the bottom left. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: instructions
           step_description: With one finger, swipe up from the middle of the video
         - type: validation
-          step_description: The video is still zoomed in and the caption is still gone, so the feed stayed on the same card instead of moving to the next pull request. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
+          step_description: The video is still zoomed in and the caption is still gone, so the feed stayed on the same card instead of moving to the next week. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: instructions
           step_description: Double-tap in the middle of the video
         - type: validation
-          step_description: The video is back at its normal size, the caption at the bottom left shows '{{zoomed-pull-request-title}}' again, and the number under the heart button on the right rail still reads '{{like-count-before-zoom}}'. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
+          step_description: The video is back at its normal size, the caption at the bottom left shows '{{zoomed-week-title}}' again, and the number under the heart button on the right rail still reads '{{like-count-before-zoom}}'. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
         - type: instructions
           step_description: Pinch outward with two fingers in the middle of the video to zoom in on it again
         - type: validation
@@ -60,4 +64,4 @@ test:
         - type: instructions
           step_description: Pinch inward with two fingers in the middle of the video to zoom back out
         - type: validation
-          step_description: The video is back at its normal size and the caption at the bottom left shows '{{zoomed-pull-request-title}}' again. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.
+          step_description: The video is back at its normal size and the caption at the bottom left shows '{{zoomed-week-title}}' again. Screens, dialogs and captions drawn inside the video are part of the video, not something to dismiss.

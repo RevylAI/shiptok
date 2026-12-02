@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 92fad09b-2071-4442-8d73-75a796a08e8d
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-28T19:23:52Z"
-    checksum: d9b6fc285dfefa5e3270a3b907ed7ad743feb4486ff22eef827bc8831a7b7567
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-12-02T07:31:10Z"
+    checksum: 8ee5646391c0856d9c4f1b8392e583d5fbaee3a3af7c892a971d3d9ae01ba722
 test:
     metadata:
         name: shiptok-media-deck
@@ -24,7 +24,15 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
+        - type: instructions
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
+        - type: validation
+          step_description: '''Weekly'' is the selected tab and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
+        - type: instructions
+          step_description: Tap the week's title at the card's lower left
+        - type: validation
+          step_description: The tabs are replaced by a 'Week of' back button with the week's dates at the top left, and the card shows a pull request from that week, with its author, its title and '#<number> · merged <when>' at its lower left and a rail of buttons down the right side
         - type: instructions
           step_description: Tap the media deck button on the right rail, the fanned stack of small cards with a count under it
         - type: validation
@@ -36,4 +44,4 @@ test:
         - type: instructions
           step_description: Tap the close button at the deck's top left
         - type: validation
-          step_description: The deck is closed and the feed's pull request card shows again
+          step_description: The media deck is closed and the pull request's card shows again

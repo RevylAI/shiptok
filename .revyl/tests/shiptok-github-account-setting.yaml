@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 62b6589d-08d4-4613-82db-aa23caecb641
-    remote_version: 3
-    local_version: 3
-    last_synced_at: "2026-11-28T19:23:35Z"
-    checksum: 505ed209072e4706fd84a239b8e1d4707bc0ff5fc98a45bd448dffa30bc91085
+    remote_version: 4
+    local_version: 4
+    last_synced_at: "2026-12-02T07:31:08Z"
+    checksum: 2c1d5bddd0985371f5660abe3afc4ebff833d7ee3114de90f0bdf2efef45a3d2
 test:
     metadata:
         name: shiptok-github-account-setting
@@ -24,7 +24,7 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
         - type: instructions
           step_description: Tap Settings, the gear icon at the top right of the feed
         - type: validation
@@ -67,4 +67,4 @@ test:
         - type: instructions
           step_description: Tap 'Feed', the back button with a chevron at the top left of Settings, without tapping any other button
         - type: validation
-          step_description: The feed shows a pull request card again
+          step_description: The feed shows a card again

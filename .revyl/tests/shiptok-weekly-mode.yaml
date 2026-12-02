@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: 30eaa332-3158-459d-af58-5404acc64e95
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-11-28T19:23:58Z"
-    checksum: ad344e1983306c7ddf64d827acdae9b905e45c2b244619df3c562d60c75c54f6
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-12-02T07:31:02Z"
+    checksum: 519b2c9d0627474dd435c4ab2e6c3b121895b0e3faa7534bc8c82862802ae09f
 test:
     metadata:
         name: shiptok-weekly-mode
@@ -24,9 +24,9 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a pull request card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens signed in on RevylAI/kyle-expo''s feed: a card with a rail of buttons down the right side and tabs at the top that include Weekly and Features, with or without Open and Merged before them'
         - type: instructions
-          step_description: Tap 'Weekly' in the Open / Merged / Weekly / Features tabs at the top of the feed
+          step_description: Tap 'Weekly' in the tabs at the top of the feed
         - type: validation
           step_description: '''Weekly'' is the selected tab, in bold white, and the card shows a week: a ''ShipTok weekly'' chip with the week''s dates, a title and a short hook at its lower left'
         - type: instructions
@@ -38,6 +38,6 @@ test:
         - type: validation
           step_description: The weekly card with its 'ShipTok weekly' chip shows again and 'Weekly' is the selected tab again
         - type: instructions
-          step_description: Tap 'Merged' in the tabs at the top
+          step_description: Tap 'Features' in the tabs at the top
         - type: validation
-          step_description: '''Merged'' is the selected tab and the card shows a pull request with its author and title'
+          step_description: '''Features'' is the selected tab and the card shows a feature: a ''ShipTok feature'' chip with ''shipped <when>'', a title and a short hook at its lower left'
