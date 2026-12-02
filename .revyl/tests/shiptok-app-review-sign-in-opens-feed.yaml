@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: e9cacdee-fc76-450e-8873-30d8be3aa842
-    remote_version: 6
-    local_version: 6
-    last_synced_at: "2026-12-02T11:36:13Z"
-    checksum: eaaf865cd3d981898a16ee53288370b7c7fb8f98773dc9c1c704fbda62145719
+    remote_version: 7
+    local_version: 7
+    last_synced_at: "2026-12-02T22:55:49Z"
+    checksum: a3969343b6c2f3b1c759dddd079d06eb9bab4307db30c7bc113a4fe3421b7cc1
 test:
     metadata:
         name: shiptok-app-review-sign-in-opens-feed
@@ -45,7 +45,7 @@ test:
               step_type: wait
               step_description: "5"
         - type: validation
-          step_description: ShipTok shows RevylAI/kyle-expo's feed, a card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side
+          step_description: ShipTok shows RevylAI/kyle-expo's feed, a card with only the Weekly and Features tabs at the top, no Open or Merged tab, and a rail of buttons down the right side
         - type: instructions
           step_description: Tap Settings, the gear icon at the top right of the feed
         - type: validation
@@ -69,4 +69,4 @@ test:
           step_type: wait
           step_description: "5"
         - type: validation
-          step_description: 'ShipTok opens straight to RevylAI/kyle-expo''s feed, with no first screen, Revyl page or Repository list: a card with the Open / Merged / Weekly / Features tabs at the top and a rail of buttons down the right side'
+          step_description: 'ShipTok opens straight to RevylAI/kyle-expo''s feed, with no first screen, Revyl page or Repository list: a card with only the Weekly and Features tabs at the top, no Open or Merged tab, and a rail of buttons down the right side'
