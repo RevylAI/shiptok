@@ -89,7 +89,7 @@ The rules below are binding for the whole repository.
 
 ## Feed Modes
 
-- **[STRICT]** The top row's tabs are Open, Merged, Weekly and Features, with Merged as the default mode (`@AppStorage("feed-mode")`). Open and Merged show a repository's pull requests, Weekly one card per weekly edition and Features one card per shipped feature (`docs/shiptok-format.md`).
+- **[STRICT]** The top row's tabs are Open, Merged, Weekly and Features, with Merged as the default mode (`@AppStorage("feed-mode")`). Open's and Merged's tabs start off (Settings), so a person who never turned either on opens on Weekly, the first tab still on. Open and Merged show a repository's pull requests, Weekly one card per weekly edition and Features one card per shipped feature (`docs/shiptok-format.md`).
 - **[STRICT]** Each tab can be turned off in Settings, and at least one stays on: the last one on can't be turned off, and Revyl refuses a save that turns every tab off (`feed_mode_tab_required`). A mode whose tab is off gives way to the first tab still on.
 - **[STRICT]** The app holds one deck at a time, so opening a feature's deck closes an open week's and the other way round, and the mode behind the closed one shows its list again.
 
@@ -157,7 +157,7 @@ The rules below are binding for the whole repository.
 
 ## Settings
 
-- **[STRICT]** A person's settings live in their Revyl account, so every device and the web share them: `GET` and `PUT revyl-account/settings` with `shows_good_vibes_feedback_box` (off by default), `shows_bad_vibes_feedback_box` (on), `shows_only_posts_with_videos` (on) and `shows_open_feed_mode_tab`, `shows_merged_feed_mode_tab`, `shows_weekly_feed_mode_tab` and `shows_features_feed_mode_tab` (all on).
+- **[STRICT]** A person's settings live in their Revyl account, so every device and the web share them: `GET` and `PUT revyl-account/settings` with `shows_good_vibes_feedback_box` (off by default), `shows_bad_vibes_feedback_box` (on), `shows_only_posts_with_videos` (on), `shows_weekly_feed_mode_tab` and `shows_features_feed_mode_tab` (on), and `shows_open_feed_mode_tab` and `shows_merged_feed_mode_tab` (off).
 - **[STRICT]** Saves run one at a time and each sends every setting. What shows is the saved settings with each setting's newest change still saving on top, so a read never shows an old value over a toggle and a read a save overtook is dropped. A failed save may still have landed, so the app reads the settings again and shows what Revyl has, retrying for about a minute while Revyl is unreachable.
 - **[STRICT]** Settings shows the account (name, email, "Signed in to Revyl in <organization>" and GitHub username), the feed (Repository and Videos only), the feed tabs (Feed Modes), vibe feedback, hidden people (Report And Hide), the gestures, privacy and support, Sign out and Delete my Revyl account.
 - **[STRICT]** Every on/off setting is a `ToggleSettingRow` (`ShipTok/Settings/ToggleSettingRow.swift`): a button as big as the row flips the setting, and the switch inside it only shows the value and takes no touches. On iOS 27 the switch a SwiftUI `Toggle` hosts in a `List` misses some quick taps, Revyl's included, so a tap on a plain `Toggle` there can do nothing. VoiceOver still reads each row as a switch.

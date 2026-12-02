@@ -15,8 +15,8 @@ struct UserSettings: Codable, Equatable, Sendable {
         showsGoodVibesFeedbackBox: false,
         showsBadVibesFeedbackBox: true,
         showsOnlyPostsWithVideos: true,
-        showsOpenFeedModeTab: true,
-        showsMergedFeedModeTab: true,
+        showsOpenFeedModeTab: false,
+        showsMergedFeedModeTab: false,
         showsWeeklyFeedModeTab: true,
         showsFeaturesFeedModeTab: true
     )
