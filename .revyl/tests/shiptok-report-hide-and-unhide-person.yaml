@@ -2,10 +2,10 @@
 
 _meta:
     remote_id: b21869b2-3ae8-466a-9c26-23d4ba9a4724
-    remote_version: 9
-    local_version: 9
-    last_synced_at: "2026-12-02T07:31:00Z"
-    checksum: 7992d41cd8ecca777cb4ffe1a9029261a94fb312e95c05a9e8b6de735ca4e854
+    remote_version: 10
+    local_version: 10
+    last_synced_at: "2026-12-02T11:36:32Z"
+    checksum: b41562c0845f4f8a7d68cb2dcb2d0662bab9f52dc0fbcce8e0b52b862d7c8f0a
 test:
     metadata:
         name: shiptok-report-hide-and-unhide-person
@@ -30,12 +30,24 @@ test:
         - type: validation
           step_description: Settings shows a 'Feed tabs' section with Open, Merged, Weekly and Features toggles
         - type: extraction
-          step_description: Whether the Open toggle in the 'Feed tabs' section is on or off, as 'on' or 'off'
+          step_description: Whether the switch on the 'Videos only' row, above the 'Feed tabs' heading, is on or off, as 'on' or 'off'
+          variable_name: videos-only-at-start
+        - type: extraction
+          step_description: Whether the switch on the Open row under the 'Feed tabs' heading is on or off, as 'on' or 'off'
           variable_name: open-tab-at-start
+        - type: extraction
+          step_description: Whether the switch on the Merged row under the 'Feed tabs' heading is on or off, as 'on' or 'off'
+          variable_name: merged-tab-at-start
+        - type: extraction
+          step_description: Whether the switch on the Weekly row under the 'Feed tabs' heading is on or off, as 'on' or 'off'
+          variable_name: weekly-tab-at-start
+        - type: extraction
+          step_description: Whether the switch on the Features row under the 'Feed tabs' heading is on or off, as 'on' or 'off'
+          variable_name: features-tab-at-start
         - type: instructions
-          step_description: In the 'Feed tabs' section, if the Open toggle is off, tap it once so it's on. If it's already on, don't tap anything.
+          step_description: Under the 'Feed tabs' heading, if the switch on the Open row is off, tap that switch once so it's on. If it's already on, don't tap anything. Never tap the 'Videos only' switch above the 'Feed tabs' heading.
         - type: validation
-          step_description: In the 'Feed tabs' section, Open is on
+          step_description: Under the 'Feed tabs' heading, the switch on the Open row is on
         - type: instructions
           step_description: Tap 'Feed', the back button with a chevron at the top left of Settings
         - type: instructions
@@ -92,6 +104,6 @@ test:
         - type: instructions
           step_description: Tap Settings, the gear icon at the top right of the feed
         - type: instructions
-          step_description: In the 'Feed tabs' section, the Open toggle was '{{open-tab-at-start}}' when this test started. If that was 'off', tap the Open toggle once so it's off again; if it was 'on', don't tap it.
+          step_description: Under the 'Feed tabs' heading, the switch on the Open row was '{{open-tab-at-start}}' when this test started. If that was 'off', tap the switch on the Open row once so it's off again; if it was 'on', don't tap it. Never tap the 'Videos only' switch above the 'Feed tabs' heading.
         - type: validation
-          step_description: In the 'Feed tabs' section, Open is {{open-tab-at-start}}, as it was when this test started
+          step_description: The 'Videos only' switch is {{videos-only-at-start}}, and under the 'Feed tabs' heading the Open row's switch is {{open-tab-at-start}}, the Merged row's is {{merged-tab-at-start}}, the Weekly row's is {{weekly-tab-at-start}} and the Features row's is {{features-tab-at-start}}, as they were when this test started

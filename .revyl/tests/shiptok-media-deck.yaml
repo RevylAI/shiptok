@@ -2,9 +2,9 @@
 
 _meta:
     remote_id: 92fad09b-2071-4442-8d73-75a796a08e8d
-    remote_version: 7
-    local_version: 7
-    last_synced_at: "2026-12-02T07:31:10Z"
+    remote_version: 8
+    local_version: 8
+    last_synced_at: "2026-12-02T11:36:24Z"
     checksum: 8ee5646391c0856d9c4f1b8392e583d5fbaee3a3af7c892a971d3d9ae01ba722
 test:
     metadata:

@@ -2,9 +2,9 @@
 
 _meta:
     remote_id: b5869368-596c-490e-be18-a1b410a216d6
-    remote_version: 5
-    local_version: 5
-    last_synced_at: "2026-12-02T07:30:56Z"
+    remote_version: 6
+    local_version: 6
+    last_synced_at: "2026-12-02T11:36:45Z"
     checksum: 5ca5313fbd275ef06f46fe79764b5aa0955143442760202a95e32df86a6904a1
 test:
     metadata:
