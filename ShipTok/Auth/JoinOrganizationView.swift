@@ -16,7 +16,7 @@ struct JoinOrganizationView: View {
                 Text("Ask your organization's owner or an admin to invite you to Revyl. Accept the invite from your email, then sign in here.")
                     .foregroundStyle(RevylBrandColor.textBody)
             } header: {
-                Text("Ask for an invite")
+                Text("Get invited to your team")
             }
             Section {
                 if let submittedEmail {
@@ -40,7 +40,7 @@ struct JoinOrganizationView: View {
                         Task { await submit() }
                     } label: {
                         HStack {
-                            Text("Submit")
+                            Text("Send request")
                             if isSubmitting {
                                 Spacer()
                                 ProgressView()
