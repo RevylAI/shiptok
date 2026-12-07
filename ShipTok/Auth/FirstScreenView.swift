@@ -27,7 +27,7 @@ struct FirstScreenView: View {
                     VStack(spacing: 10) {
                         Text(verbatim: "ShipTok")
                             .font(.largeTitle.weight(.heavy))
-                            .foregroundStyle(RevylBrandColor.textPrimary)
+                            .foregroundStyle(RevylBrandColor.brand)
                         Text("Your team's pull requests with a video or screenshot, one swipe at a time. Swipe right for good vibes, left for bad, and like, react and comment with your team.")
                             .font(.body)
                             .foregroundStyle(RevylBrandColor.textMuted)
